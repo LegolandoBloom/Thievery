@@ -100,7 +100,7 @@ if gameVersion == 1 or gameVersion == 4 then
         end)
         return sapped
     end
-elseif gameVersion == 2 or gameVersion == 3 or gameVersion == 5 then
+elseif gameVersion == 3 or gameVersion == 5 then
     handleKeybind = function(mode, button, assignKey)
         if mode == "pp" then
             SetOverrideBindingSpell(button, true, assignKey, ppName)
@@ -115,6 +115,33 @@ elseif gameVersion == 2 or gameVersion == 3 or gameVersion == 5 then
                 sapped = true
             end
         end, "target", "HARMFUL", SAP_SPELLID)
+        return sapped
+    end
+-- MoP Classic has had the Retail Aura Handling ported to it, yet the SecureActionButton click issue hasn't been fixed, so:
+-- 1) we use the "handleKeybind" from Classic
+-- 2) we use the "checkSapAura" from Retail
+elseif gameVersion == 2 then
+    handleKeybind = function(mode, button, assignKey)
+        if mode == "pp" then
+            SetOverrideBindingSpell(button, true, assignKey, ppName)
+        elseif mode == "sap" then
+            SetOverrideBindingSpell(button, true, assignKey, sapName)
+        end
+    end
+    checkSapAura = function()
+        local sapped = false
+        local targetString 
+        if UnitExists("target") then
+            targetString = "target"
+        elseif UnitExists("softenemy") then
+            targetString = "softenemy"
+        end
+        if not targetString then return false end
+        AuraUtil.ForEachAura(targetString, "HARMFUL", nil, function(name, icon, _, _, _, _, _, _, _, spellID, ...)
+            if spellID == SAP_SPELLID then
+                sapped = true
+            end
+        end)
         return sapped
     end
 end

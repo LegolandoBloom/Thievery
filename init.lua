@@ -182,7 +182,7 @@ function Thievery_OnLoad(self)
         self.pickpocketButton:SetAttribute("type", "macro")
         local spellName = C_Spell.GetSpellName(PICKPOCKET_SPELLID)
         self.pickpocketButton:SetAttribute("macrotext", "/cast " .. spellName)
-    elseif gameVersion == 2 or gameVersion == 3 then
+    elseif gameVersion == 2 or gameVersion == 3 or gameVersion == 5 then
         --____________________________________________________________________________
         --     Pickpocketing with SecureActionButton bugs out in Classic
         --            use SetOverrideBindingSpell directly instead
