@@ -13,7 +13,7 @@ Parity-Fonts.xml
 
 translations\translations.xml
 
-thiefTemplates\embeds-classic.xml
+thiefTemplates\embeds.xml
 
 animations.xml
 init.lua
