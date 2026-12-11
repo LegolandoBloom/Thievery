@@ -61,6 +61,7 @@ function LP.scanDone_Callback(event, bagID, bagContents, containerFrame)
     --     print("empty for ", bagID)
     -- end
     trackedItems[bagID] = bagContents
+    print("scan done, bagID:", bagID)
 end
 
 function LP.bagCleared_Callback(event, bagID)
@@ -69,6 +70,7 @@ function LP.bagCleared_Callback(event, bagID)
     if not InCombatLockdown() then 
         LP.clearOverlayButton()
     end
+    print("bag cleared, bagID:", bagID)
 end
 
 function LP.overlay_Events(self, event, unit, ...)

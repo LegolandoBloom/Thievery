@@ -10,12 +10,6 @@ SlashCmdList["THIEVERYCONFIGSHOW"] = function()
     Thievery_ConfigPanel:Show()
 end
 
-function Thievery_CheckVersion()
-
-end
-
-
-
 
 if WOW_PROJECT_ID == WOW_PROJECT_MAINLINE then
     tv.gameVersion = 1
